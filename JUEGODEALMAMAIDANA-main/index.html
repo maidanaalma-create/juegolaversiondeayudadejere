@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAWS VS ROBOTS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- PARTICULAS -->
+    <div id="particles"></div>
+
+    <!-- INICIO -->
+    <section id="coverScreen" class="screen active">
+        <div class="cover-overlay"></div>
+        <div class="cover-content">
+            <div class="game-title">
+                <span>PAWS</span>
+                <span>VS</span>
+                <span>ROBOTS</span>
+            </div>
+            <button class="play-button" onclick="showMenu()">PLAY</button>
+        </div>
+    </section>
+
+    <!-- MAIN MENU -->
+    <section id="menuScreen" class="screen">
+        <div class="menu-overlay"></div>
+        <div class="main-menu">
+            <h1 class="menu-title">MAIN MENU</h1>
+            <div class="menu-line"></div>
+            <div class="menu-options">
+                <button class="menu-option img-btn" onclick="showNameScreen()">
+                    <img src="img/newgame.png" alt="NEW GAME">
+                </button>
+                <button class="menu-option img-btn" onclick="showDifficulty()">
+                    <img src="img/difficulty.png" alt="DIFFICULTY">
+                </button>
+                <button class="menu-option img-btn" onclick="showInfo()">
+                    <img src="img/howtoplay.png" alt="HOW TO PLAY">
+                </button>
+            </div>
+            <div class="menu-footer">PAWS VS ROBOTS</div>
+        </div>
+    </section>
+
+    <!-- HOW TO PLAY / INFO -->
+    <section id="infoScreen" class="screen">
+        <div class="info-overlay"></div>
+        <div class="info-box">
+            <h1>MISSION CENTER</h1>
+            <div class="info-content">
+                <h2>YOUR MISSION</h2>
+                <p>Learn English while completing different challenges.</p>
+                <h2>PASSIVE VOICE</h2>
+                <p>You will practice simple sentences using the Passive Voice.</p>
+                <h2>LIVES</h2>
+                <p>You have 3 lives. Be careful with your answers.</p>
+                <h2>TIME</h2>
+                <p>You have 60 seconds to complete your mission.</p>
+                <h2>CHALLENGES</h2>
+                <p>You will find vocabulary, colors, easy grammar, typing and listening challenges.</p>
+            </div>
+            <button class="back-button img-btn" onclick="showMenu()">
+                <img src="img/back.png" alt="BACK">
+            </button>
+        </div>
+    </section>
+
+    <!-- DIFFICULTY -->
+    <section id="difficultyScreen" class="screen">
+        <div class="simple-panel">
+            <h1>DIFFICULTY</h1>
+            <p class="current-difficulty-text">
+                CURRENT: <strong id="currentDifficulty">NORMAL</strong>
+            </p>
+            <div class="difficulty-options">
+                <button onclick="setDifficulty('easy')">EASY</button>
+                <button onclick="setDifficulty('normal')">NORMAL</button>
+                <button onclick="setDifficulty('medium')">MEDIUM</button>
+                <button onclick="setDifficulty('hard')">HARD</button>
+                <button onclick="setDifficulty('extreme')">EXTREME</button>
+            </div>
+            <button class="back-button img-btn" onclick="showMenu()">
+                <img src="img/back.png" alt="BACK">
+            </button>
+        </div>
+    </section>
+
+    <!-- NAME -->
+    <section id="nameScreen" class="screen">
+        <div class="simple-panel">
+            <h1>NEW GAME</h1>
+            <p>ENTER YOUR NAME</p>
+            <input id="playerNameInput" type="text" maxlength="18" placeholder="Your name">
+            <button class="gold-button img-btn" onclick="continueToPets()">
+                <img src="img/continue.png" alt="CONTINUE">
+            </button>
+            <button class="back-button img-btn" onclick="showMenu()">
+                <img src="img/back.png" alt="BACK">
+            </button>
+        </div>
+    </section>
+
+    <!-- PET SELECTION -->
+    <section id="petScreen" class="screen">
+        <div class="pet-overlay"></div>
+        <div class="pet-selection">
+            <h1 class="section-title">CHOOSE YOUR COMPANION</h1>
+            <p class="section-subtitle">Choose an animal for your mission</p>
+            <div class="pets-grid">
+
+                <!-- COOKY -->
+                <button class="pet-card" onclick="selectPet('Cooky', 'img/cooky.png')">
+                    <div class="pet-image-frame">
+                        <img src="img/cooky.png" alt="Cooky">
+                    </div>
+                    <h2>COOKY</h2>
+                </button>
+
+                <!-- MOCHI -->
+                <button class="pet-card" onclick="selectPet('Mochi', 'img/mochi.png')">
+                    <div class="pet-image-frame">
+                        <img src="img/mochi.png" alt="Mochi">
+                    </div>
+                    <h2>MOCHI</h2>
+                </button>
+
+                <!-- NUBE -->
+                <button class="pet-card" onclick="selectPet('Nube', 'img/nube.png')">
+                    <div class="pet-image-frame">
+                        <img src="img/nube.png" alt="Nube">
+                    </div>
+                    <h2>NUBE</h2>
+                </button>
+
+                <!-- PIPO -->
+                <button class="pet-card" onclick="selectPet('Pipo', 'img/pipo.png')">
+                    <div class="pet-image-frame">
+                        <img src="img/pipo.png" alt="Pipo">
+                    </div>
+                    <h2>PIPO</h2>
+                </button>
+
+                <!-- CHISPA -->
+                <button class="pet-card" onclick="selectPet('Chispa', 'img/chispa.png')">
+                    <div class="pet-image-frame">
+                        <img src="img/chispa.png" alt="Chispa">
+                    </div>
+                    <h2>CHISPA</h2>
+                </button>
+
+                <!-- MILO -->
+                <button class="pet-card" onclick="selectPet('Milo', 'img/milo.png')">
+                    <div class="pet-image-frame">
+                        <img src="img/milo.png" alt="Milo">
+                    </div>
+                    <h2>MILO</h2>
+                </button>
+
+            </div>
+            <button class="back-button pet-back img-btn" onclick="showNameScreen()">
+                <img src="img/back.png" alt="BACK">
+            </button>
+        </div>
+    </section>
+
+    <!-- GAME -->
+    <section id="gameScreen" class="screen">
+        <div class="game-overlay"></div>
+
+        <!-- TIMER -->
+        <div class="timer-container">
+            <div id="timerFill" class="timer-fill"></div>
+        </div>
+        <div class="timer-text">
+            <span id="timerText">60</span> SEC
+        </div>
+
+        <!-- HEADER -->
+        <div class="game-header">
+            <div class="game-player">PLAYER: <strong id="gamePlayer">PLAYER</strong></div>
+            <div class="game-level">LEVEL: <strong id="gameLevel">NORMAL</strong></div>
+            <div class="game-lives">LIVES: <strong id="lives">3</strong></div>
+            <div class="game-score">SCORE: <strong id="score">0</strong></div>
+        </div>
+
+        <!-- QUESTION -->
+        <div class="question-wrapper">
+            <div class="question-card">
+                <div class="question-number" id="questionNumber">QUESTION 1 / 10</div>
+                <div class="question-category" id="questionCategory">PASSIVE VOICE</div>
+                <h1 id="questionText" class="question-text">Question</h1>
+
+                <div id="questionImageContainer" class="question-image-container">
+                    <img id="questionImage" src="" alt="">
+                </div>
+
+                <!-- LISTENING -->
+                <button id="listenButton" class="listen-button" onclick="playListening()">LISTEN</button>
+
+                <!-- RESPUESTA -->
+                <div class="answer-area">
+                    <input id="answerInput" type="text" autocomplete="off" placeholder="Write your answer...">
+                    <button class="answer-button img-btn" onclick="submitAnswer()">
+                        <img src="img/check.png" alt="CHECK">
+                    </button>
+                </div>
+
+                <div id="feedback" class="feedback"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="resultScreen" class="screen">
+        <div class="result-panel">
+            <h1>MISSION COMPLETE</h1>
+            <p id="resultMessage">GOOD JOB!</p>
+            <div class="result-stat">SCORE <strong id="finalScore">0</strong></div>
+            <div class="result-stat">CORRECT ANSWERS <strong id="finalCorrect">0 / 0</strong></div>
+            <div class="result-stat">ACCURACY <strong id="finalPercentage">0%</strong></div>
+            <div class="result-rank">
+                <span>RANK</span>
+                <strong id="finalRank">BEGINNER</strong>
+            </div>
+            <button class="gold-button img-btn" onclick="showMenu()">
+                <img src="img/mainmenu.png" alt="MAIN MENU">
+            </button>
+            <button class="back-button img-btn" onclick="showNameScreen()">
+                <img src="img/gameagain.png" alt="PLAY AGAIN">
+            </button>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

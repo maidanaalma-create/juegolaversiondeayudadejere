@@ -12,7 +12,7 @@ let gameEnded = false;
 let canAnswer = true;
 
 /* =========================================================
-   QUESTIONS
+   QUESTIONS + HINTS
 ========================================================= */
 
 const questionPool = [
@@ -20,49 +20,57 @@ const questionPool = [
         type: "text",
         category: "PASSIVE VOICE",
         question: "Complete: The cake ___ by Anna.",
-        answers: ["is made"]
+        answers: ["is made"],
+        hint: "Presente pasivo: 'is' + participio de 'make' (made)."
     },
     {
         type: "text",
         category: "PASSIVE VOICE",
         question: "Complete: The door ___ by Tom.",
-        answers: ["is opened"]
+        answers: ["is opened"],
+        hint: "Presente pasivo: 'is' + 'open' terminado en -ed."
     },
     {
         type: "text",
         category: "PASSIVE VOICE",
         question: "Complete: The ball ___ by John.",
-        answers: ["is kicked"]
+        answers: ["is kicked"],
+        hint: "Presente pasivo: 'is' + 'kick' terminado en -ed."
     },
     {
         type: "text",
         category: "PASSIVE VOICE",
         question: "Complete: The book ___ by Mary.",
-        answers: ["is read"]
+        answers: ["is read"],
+        hint: "Presente pasivo: 'is' + el participio de 'read' (se escribe igual)."
     },
     {
         type: "text",
         category: "PASSIVE VOICE",
         question: "Complete: The room ___ every day.",
-        answers: ["is cleaned"]
+        answers: ["is cleaned"],
+        hint: "Presente pasivo: 'is' + 'clean' terminado en -ed."
     },
     {
         type: "text",
         category: "PASSIVE VOICE",
         question: "Complete: The food ___ by Mom.",
-        answers: ["is cooked"]
+        answers: ["is cooked"],
+        hint: "Presente pasivo: 'is' + 'cook' terminado en -ed."
     },
     {
         type: "text",
         category: "PASSIVE VOICE",
         question: "Complete: The dog ___ by the boy.",
-        answers: ["is washed"]
+        answers: ["is washed"],
+        hint: "Presente pasivo: 'is' + 'wash' terminado en -ed."
     },
     {
         type: "text",
         category: "PASSIVE VOICE",
         question: "Complete: The picture ___ by Sarah.",
-        answers: ["is painted"]
+        answers: ["is painted"],
+        hint: "Presente pasivo: 'is' + 'paint' terminado en -ed."
     },
 
     /* WAS / WERE */
@@ -70,25 +78,29 @@ const questionPool = [
         type: "text",
         category: "PASSIVE VOICE",
         question: "Complete: The cake ___ yesterday.",
-        answers: ["was made"]
+        answers: ["was made"],
+        hint: "Pasado singular ('yesterday'): 'was' + participio de 'make'."
     },
     {
         type: "text",
         category: "PASSIVE VOICE",
         question: "Complete: The windows ___ yesterday.",
-        answers: ["were cleaned"]
+        answers: ["were cleaned"],
+        hint: "Pasado plural ('windows'): 'were' + 'cleaned'."
     },
     {
         type: "text",
         category: "PASSIVE VOICE",
         question: "Complete: The door ___ this morning.",
-        answers: ["was opened"]
+        answers: ["was opened"],
+        hint: "Pasado singular: 'was' + 'opened'."
     },
     {
         type: "text",
         category: "PASSIVE VOICE",
         question: "Complete: The toys ___ yesterday.",
-        answers: ["were cleaned"]
+        answers: ["were cleaned"],
+        hint: "Pasado plural ('toys'): 'were' + 'cleaned'."
     },
 
     /* COLORS */
@@ -96,31 +108,36 @@ const questionPool = [
         type: "text",
         category: "COLORS",
         question: "What color is made when RED and YELLOW are mixed?",
-        answers: ["orange"]
+        answers: ["orange"],
+        hint: "Es el color de una naranja en inglés."
     },
     {
         type: "text",
         category: "COLORS",
         question: "What color is made when BLUE and YELLOW are mixed?",
-        answers: ["green"]
+        answers: ["green"],
+        hint: "Es el color del pasto y las hojas en inglés."
     },
     {
         type: "text",
         category: "COLORS",
         question: "What color is made when BLUE and RED are mixed?",
-        answers: ["purple"]
+        answers: ["purple"],
+        hint: "Es el color violeta / morado en inglés."
     },
     {
         type: "text",
         category: "COLORS",
         question: "What color is made when RED and WHITE are mixed?",
-        answers: ["pink"]
+        answers: ["pink"],
+        hint: "Es el color rosa en inglés."
     },
     {
         type: "text",
         category: "COLORS",
         question: "What color is made when BLACK and WHITE are mixed?",
-        answers: ["gray", "grey"]
+        answers: ["gray", "grey"],
+        hint: "Es el color gris en inglés."
     },
 
     /* VOCABULARY */
@@ -128,31 +145,36 @@ const questionPool = [
         type: "text",
         category: "VOCABULARY",
         question: "What is the English word for GATO?",
-        answers: ["cat"]
+        answers: ["cat"],
+        hint: "Tiene 3 letras y empieza con C."
     },
     {
         type: "text",
         category: "VOCABULARY",
         question: "What is the English word for PERRO?",
-        answers: ["dog"]
+        answers: ["dog"],
+        hint: "Tiene 3 letras y empieza con D."
     },
     {
         type: "text",
         category: "VOCABULARY",
         question: "What is the English word for CASA?",
-        answers: ["house"]
+        answers: ["house"],
+        hint: "Empieza con H y termina con E (5 letras)."
     },
     {
         type: "text",
         category: "VOCABULARY",
         question: "What is the English word for LIBRO?",
-        answers: ["book"]
+        answers: ["book"],
+        hint: "Empieza con B y tiene doble O."
     },
     {
         type: "text",
         category: "VOCABULARY",
         question: "What is the English word for ESCUELA?",
-        answers: ["school"]
+        answers: ["school"],
+        hint: "Empieza con 'sch' y tiene doble O."
     },
 
     /* EASY VERBS */
@@ -160,25 +182,29 @@ const questionPool = [
         type: "text",
         category: "EASY ENGLISH",
         question: "What is the past of GO?",
-        answers: ["went"]
+        answers: ["went"],
+        hint: "Verbo irregular: tiene 4 letras y empieza con W."
     },
     {
         type: "text",
         category: "EASY ENGLISH",
         question: "What is the past of EAT?",
-        answers: ["ate"]
+        answers: ["ate"],
+        hint: "Son las mismas letras de 'eat' pero ordenadas empezando con A."
     },
     {
         type: "text",
         category: "EASY ENGLISH",
         question: "What is the past of PLAY?",
-        answers: ["played"]
+        answers: ["played"],
+        hint: "Verbo regular: solo agrégale -ed al final."
     },
     {
         type: "text",
         category: "EASY ENGLISH",
         question: "What is the past of WATCH?",
-        answers: ["watched"]
+        answers: ["watched"],
+        hint: "Verbo regular: solo agrégale -ed al final."
     },
 
     /* TYPING */
@@ -186,13 +212,15 @@ const questionPool = [
         type: "typing",
         category: "TYPING",
         question: "Type this sentence: I like cats.",
-        answers: ["i like cats"]
+        answers: ["i like cats"],
+        hint: "Copia exactamente: I like cats"
     },
     {
         type: "typing",
         category: "TYPING",
         question: "Type this sentence: My dog is happy.",
-        answers: ["my dog is happy"]
+        answers: ["my dog is happy"],
+        hint: "Copia exactamente: My dog is happy"
     },
 
     /* EASY GRAMMAR */
@@ -200,31 +228,36 @@ const questionPool = [
         type: "text",
         category: "EASY ENGLISH",
         question: "Complete: I ___ a student.",
-        answers: ["am"]
+        answers: ["am"],
+        hint: "Verbo 'to be' que va siempre con 'I' (2 letras)."
     },
     {
         type: "text",
         category: "EASY ENGLISH",
         question: "Complete: She ___ my friend.",
-        answers: ["is"]
+        answers: ["is"],
+        hint: "Verbo 'to be' en singular para 'he / she / it'."
     },
     {
         type: "text",
         category: "EASY ENGLISH",
         question: "Complete: They ___ happy.",
-        answers: ["are"]
+        answers: ["are"],
+        hint: "Verbo 'to be' en plural para 'we / you / they'."
     },
     {
         type: "text",
         category: "EASY ENGLISH",
         question: "Complete: He ___ a dog.",
-        answers: ["has"]
+        answers: ["has"],
+        hint: "Verbo 'tener' (have) conjugado para 'he / she'."
     },
     {
         type: "text",
         category: "EASY ENGLISH",
         question: "Complete: I ___ pizza.",
-        answers: ["like"]
+        answers: ["like"],
+        hint: "Verbo 'gustar' en inglés (4 letras, empieza con L)."
     },
 
     /* LISTENING */
@@ -233,21 +266,24 @@ const questionPool = [
         category: "LISTENING",
         question: "Listen and write the sentence you hear.",
         sentence: "The cake is made.",
-        answers: ["the cake is made"]
+        answers: ["the cake is made"],
+        hint: "La oración habla sobre un pastel ('cake') que está hecho."
     },
     {
         type: "listening",
         category: "LISTENING",
         question: "Listen and write the sentence you hear.",
         sentence: "The door is opened.",
-        answers: ["the door is opened"]
+        answers: ["the door is opened"],
+        hint: "La oración habla sobre una puerta ('door') que está abierta."
     },
     {
         type: "listening",
         category: "LISTENING",
         question: "Listen and write the sentence you hear.",
         sentence: "The room is cleaned.",
-        answers: ["the room is cleaned"]
+        answers: ["the room is cleaned"],
+        hint: "La oración habla sobre una habitación ('room') que está limpia."
     },
 
     /* PASSIVE VERY EASY */
@@ -255,25 +291,29 @@ const questionPool = [
         type: "text",
         category: "PASSIVE VOICE",
         question: "The car ___ washed.",
-        answers: ["is"]
+        answers: ["is"],
+        hint: "Verbo 'to be' en presente singular (2 letras)."
     },
     {
         type: "text",
         category: "PASSIVE VOICE",
         question: "The toys ___ cleaned.",
-        answers: ["are"]
+        answers: ["are"],
+        hint: "Verbo 'to be' en presente plural (3 letras)."
     },
     {
         type: "text",
         category: "PASSIVE VOICE",
         question: "The cake ___ made yesterday.",
-        answers: ["was"]
+        answers: ["was"],
+        hint: "Verbo 'to be' en pasado singular (3 letras)."
     },
     {
         type: "text",
         category: "PASSIVE VOICE",
         question: "The books ___ read yesterday.",
-        answers: ["were"]
+        answers: ["were"],
+        hint: "Verbo 'to be' en pasado plural (4 letras)."
     }
 ];
 
@@ -296,11 +336,31 @@ function showScreen(id) {
 }
 
 /* =========================================================
-   MENU
+   MENU & NAVIGATION
 ========================================================= */
 
 function showMenu() {
     showScreen("menuScreen");
+}
+
+function exitToMenu() {
+    gameEnded = true;
+    if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+    }
+    showMenu();
+}
+
+function showDifficulty() {
+    showScreen("difficultyScreen");
+}
+
+function setDifficulty(level) {
+    const upperLevel = level.toUpperCase();
+    const diffText = document.getElementById("currentDifficulty");
+    const gameLevel = document.getElementById("gameLevel");
+    if (diffText) diffText.textContent = upperLevel;
+    if (gameLevel) gameLevel.textContent = upperLevel;
 }
 
 /* =========================================================
@@ -337,6 +397,11 @@ function continueToPets() {
     }
 
     playerName = name;
+    const gamePlayer = document.getElementById("gamePlayer");
+    if (gamePlayer) {
+        gamePlayer.textContent = playerName.toUpperCase();
+    }
+
     showScreen("petScreen");
 }
 
@@ -408,11 +473,13 @@ function showQuestion() {
     const listenButton = document.getElementById("listenButton");
     const answerInput = document.getElementById("answerInput");
     const feedback = document.getElementById("feedback");
+    const hintText = document.getElementById("hintText");
 
     if (imageContainer) imageContainer.classList.remove("show");
     if (image) image.src = "";
     if (listenButton) listenButton.classList.remove("show");
 
+    if (hintText) hintText.textContent = "";
     feedback.textContent = "";
     answerInput.value = "";
     answerInput.disabled = false;
@@ -425,6 +492,30 @@ function showQuestion() {
     }
 
     answerInput.focus();
+}
+
+/* =========================================================
+   SHOW HINT / COMODIN
+========================================================= */
+
+function showHint() {
+    if (gameEnded) return;
+
+    const question = questions[currentQuestion];
+    const hintText = document.getElementById("hintText");
+    const answerInput = document.getElementById("answerInput");
+
+    if (!question || !hintText) return;
+
+    const firstAnswer = question.answers[0];
+    const firstLetter = firstAnswer.charAt(0).toUpperCase();
+    const customHint = question.hint || "Fíjate bien en el tiempo verbal y el vocabulario.";
+
+    hintText.textContent = `Ayuda: customHint(Empiezacon"{firstLetter}...")`;
+
+    if (answerInput) {
+        answerInput.focus();
+    }
 }
 
 /* =========================================================
@@ -577,3 +668,4 @@ function createParticles() {
 document.addEventListener("DOMContentLoaded", () => {
     createParticles();
 });
+

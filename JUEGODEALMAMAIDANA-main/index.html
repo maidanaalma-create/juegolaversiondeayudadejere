@@ -22,8 +22,9 @@
                 <span>VS</span>
                 <span>ROBOTS</span>
             </div>
-            <button class="play-button" 
-                onclick="showMenu()">PLAY</button>
+            <button class="play-button img-btn" onclick="showMenu()">
+                <img src="img/play.png" alt="PLAY">
+            </button>
         </div>
     </section>
 
@@ -60,8 +61,8 @@
                 <p>You will practice simple sentences using the Passive Voice.</p>
                 <h2>LIVES</h2>
                 <p>You have 3 lives. Be careful with your answers.</p>
-                <h2>TIME</h2>
-                <p>You have 60 seconds to complete your mission.</p>
+                <h2>HINTS</h2>
+                <p>Use the '?' icon below Main Menu if you need a clue.</p>
                 <h2>CHALLENGES</h2>
                 <p>You will find vocabulary, colors, easy grammar, typing and listening challenges.</p>
             </div>
@@ -173,20 +174,25 @@
     <section id="gameScreen" class="screen">
         <div class="game-overlay"></div>
 
-        <!-- TIMER -->
-        <div class="timer-container">
-            <div id="timerFill" class="timer-fill"></div>
-        </div>
-        <div class="timer-text">
-            <span id="timerText">60</span> SEC
-        </div>
+        <!-- BARRA SUPERIOR EN LÍNEA RECTA (SIN TIEMPO) -->
+        <div class="game-top-bar">
+            <div class="game-header">
+                <div class="game-player">PLAYER: <strong id="gamePlayer">PLAYER</strong></div>
+                <div class="game-level">LEVEL: <strong id="gameLevel">NORMAL</strong></div>
+                <div class="game-lives">LIVES: <strong id="lives">3</strong></div>
+                <div class="game-score">SCORE: <strong id="score">0</strong></div>
+            </div>
 
-        <!-- HEADER -->
-        <div class="game-header">
-            <div class="game-player">PLAYER: <strong id="gamePlayer">PLAYER</strong></div>
-            <div class="game-level">LEVEL: <strong id="gameLevel">NORMAL</strong></div>
-            <div class="game-lives">LIVES: <strong id="lives">3</strong></div>
-            <div class="game-score">SCORE: <strong id="score">0</strong></div>
+            <!-- CONTROLES DERECHA: MENÚ ARRIBA Y AYUDA ABAJO -->
+            <div class="game-right-controls">
+                <button class="menu-ingame-btn img-btn" onclick="exitToMenu()" title="Back to Menu">
+                    <img src="img/mainmenu.png" alt="MAIN MENU">
+                </button>
+                
+                <button id="hintButton" class="help-ingame-btn img-btn" onclick="showHint()" title="Ayuda / Comodín">
+                    <img src="img/ayuda.png" alt="AYUDA">
+                </button>
+            </div>
         </div>
 
         <!-- QUESTION -->
@@ -211,6 +217,7 @@
                     </button>
                 </div>
 
+                <div id="hintText" class="hint-text"></div>
                 <div id="feedback" class="feedback"></div>
             </div>
         </div>
@@ -241,3 +248,4 @@
 
 </body>
 </html>
+
